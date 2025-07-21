@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyClone – Trouvez votre sosie grâce à l’IA</title>
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Heroicons CDN (outline) -->
+  <script src="https://unpkg.com/feather-icons"></script>
+  <!-- Source Sans Pro (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Publico Headline (webfont via Adobe Fonts) -->
+  <link rel="stylesheet" href="https://use.typekit.net/ehd2wqk.css"> <!-- Remplacez par votre kit Typekit si besoin -->
+  <style>
+    body, button, input, textarea {
+      font-family: 'Source Sans Pro', Arial, sans-serif;
+    }
+    h1, h2, h3 {
+      font-family: 'publico-headline', 'Publico Headline', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .fade-in { animation: fadeIn 1.2s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+  <!-- Header Sticky Responsive -->
+  <header class="fixed top-0 left-0 w-full z-30 bg-white/80 backdrop-blur shadow-sm transition-all">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+      <!-- Logo -->
+      <a href="#" class="text-2xl font-extrabold text-indigo-600 tracking-tight" id="logo-text">MyClone</a>
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex space-x-6 ml-8">
+        <li><a href="#" class="text-gray-700 hover:text-indigo-600 font-medium active-link" id="nav-home">Accueil</a></li>
+        <li><a href="#features" class="text-gray-700 hover:text-indigo-600 font-medium" id="nav-features">Fonctionnalités</a></li>
+        <li><a href="#about" class="text-gray-700 hover:text-indigo-600 font-medium" id="nav-about">À propos</a></li>
+        <li><a href="#testimonials" class="text-gray-700 hover:text-indigo-600 font-medium" id="nav-testimonials">Témoignages</a></li>
+        <li><a href="#contact" class="text-gray-700 hover:text-indigo-600 font-medium" id="nav-contact">Contact</a></li>
+      </ul>
+      <!-- Desktop CTA -->
+      <a href="#signup" class="hidden md:inline-block ml-6 bg-indigo-600 text-white rounded px-4 py-2 font-semibold hover:bg-indigo-700 transition" id="nav-cta">Commencer</a>
+      <!-- Lang Switcher -->
+      <div class="ml-4 flex items-center space-x-2">
+        <button id="lang-fr" class="px-2 py-1 rounded text-indigo-700 font-semibold hover:bg-indigo-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">FR</button>
+        <span class="text-gray-400">|</span>
+        <button id="lang-en" class="px-2 py-1 rounded text-indigo-700 font-semibold hover:bg-indigo-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">EN</button>
+      </div>
+      <!-- Mobile Hamburger -->
+      <button id="mobileMenuBtn" class="md:hidden ml-2 p-2 rounded focus:outline-none focus:ring-2 focus:ring-indigo-400 group" aria-label="Ouvrir le menu">
+        <!-- Heroicon: Menu -->
+        <svg id="iconMenu" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-indigo-600 group-hover:text-indigo-800 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <!-- Heroicon: X (hidden by default) -->
+        <svg id="iconClose" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-indigo-600 group-hover:text-indigo-800 transition hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </nav>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 bg-white/90 backdrop-blur-lg z-40 flex flex-col items-center justify-center space-y-8 text-xl font-semibold text-indigo-700 transition-all duration-300 opacity-0 pointer-events-none md:hidden">
+      <a href="#" class="block hover:text-indigo-900">Accueil</a>
+      <a href="#features" class="block hover:text-indigo-900">Fonctionnalités</a>
+      <a href="#about" class="block hover:text-indigo-900">À propos</a>
+      <a href="#testimonials" class="block hover:text-indigo-900">Témoignages</a>
+      <a href="#contact" class="block hover:text-indigo-900">Contact</a>
+      <a href="#signup" class="mt-4 bg-indigo-600 text-white rounded px-6 py-3 font-bold hover:bg-indigo-700 transition">Commencer</a>
+    </div>
+    <script>
+      // Menu mobile toggle (sans JS externe)
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      const iconMenu = document.getElementById('iconMenu');
+      const iconClose = document.getElementById('iconClose');
+      btn.addEventListener('click', () => {
+        const open = menu.classList.contains('opacity-100');
+        if (!open) {
+          menu.classList.remove('opacity-0', 'pointer-events-none');
+          menu.classList.add('opacity-100');
+          iconMenu.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+          setTimeout(() => { menu.classList.add('pointer-events-auto'); }, 10);
+        } else {
+          menu.classList.remove('opacity-100', 'pointer-events-auto');
+          menu.classList.add('opacity-0', 'pointer-events-none');
+          iconMenu.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
+      });
+      // Fermer menu au clic sur un lien
+      menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.remove('opacity-100', 'pointer-events-auto');
+          menu.classList.add('opacity-0', 'pointer-events-none');
+          iconMenu.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+    </script>
+  </header>
+  <!-- Fin Header -->
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-indigo-100 via-white to-blue-100 px-4 fade-in pt-20 md:pt-24">
+    <div class="max-w-2xl text-center">
+      <h1 class="text-4xl md:text-6xl font-extrabold text-indigo-700 mb-4" id="hero-title">Trouvez votre sosie avec <span class="text-blue-600">MyClone</span></h1>
+      <p class="text-lg md:text-2xl text-gray-700 mb-8" id="hero-desc">La plateforme qui utilise l’IA pour retrouver les personnes qui vous ressemblent dans le monde entier. Sécurisé, rapide, fun.</p>
+      <a href="#signup" class="inline-block px-8 py-4 bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-semibold rounded-lg shadow-lg hover:scale-105 transition-transform duration-200" id="hero-cta">Commencer maintenant</a>
+    </div>
+    <div class="mt-12">
+      <!-- Illustration avec filigrane (image Smithsonian) -->
+      <div class="relative w-full max-w-md mx-auto">
+        <img src="https://th-thumbnailer.cdn-si-edu.com/Rje28jn9OgDfr_5OqfIktcyahdI=/460x358/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/ac/8b/ac8bb1fb-3fb1-4474-a708-4abbd45634bf/capture.jpg" alt="Deux personnes qui se ressemblent comme deux gouttes d'eau" class="rounded-2xl shadow-xl w-full object-cover border-4 border-indigo-200">
+        <div class="absolute inset-0 flex items-end justify-center pointer-events-none">
+          <span class="mb-4 px-6 py-2 bg-white/60 text-indigo-700 font-extrabold text-2xl rounded-full tracking-wide shadow-lg select-none" style="backdrop-filter: blur(2px);">MyClone</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- À propos / Concept -->
+  <section class="py-20 bg-white fade-in" id="about">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-indigo-700 mb-6 text-center" id="about-title">Comment ça marche ?</h2>
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div class="flex flex-col items-center">
+          <div class="bg-indigo-100 p-4 rounded-full mb-3"><i data-feather="user" class="w-8 h-8 text-indigo-600"></i></div>
+          <h3 class="font-semibold text-lg mb-2" id="about-step1-title">1. Inscrivez-vous</h3>
+          <p class="text-gray-600" id="about-step1-desc">Créez un compte en quelques secondes et téléchargez votre photo de profil.</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="bg-indigo-100 p-4 rounded-full mb-3"><i data-feather="search" class="w-8 h-8 text-indigo-600"></i></div>
+          <h3 class="font-semibold text-lg mb-2" id="about-step2-title">2. Matching intelligent</h3>
+          <p class="text-gray-600" id="about-step2-desc">Notre IA compare votre visage à des milliers de profils pour trouver vos sosies.</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="bg-indigo-100 p-4 rounded-full mb-3"><i data-feather="smile" class="w-8 h-8 text-indigo-600"></i></div>
+          <h3 class="font-semibold text-lg mb-2" id="about-step3-title">3. Découvrez vos clones</h3>
+          <p class="text-gray-600" id="about-step3-desc">Recevez vos résultats instantanément et connectez-vous avec vos "clones" !</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fonctionnalités clés -->
+  <section class="py-20 bg-gradient-to-br from-blue-50 to-indigo-100 fade-in" id="features">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-indigo-700 mb-10 text-center" id="features-title">Fonctionnalités clés</h2>
+      <div class="grid md:grid-cols-4 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-xl shadow-md p-6 flex flex-col items-center hover:shadow-xl transition-shadow duration-200">
+          <i data-feather="users" class="w-10 h-10 text-blue-600 mb-4"></i>
+          <h3 class="font-semibold mb-2" id="feature1-title">Matching facial</h3>
+          <p class="text-gray-600 text-center" id="feature1-desc">Trouvez des personnes qui vous ressemblent grâce à la reconnaissance faciale avancée.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white rounded-xl shadow-md p-6 flex flex-col items-center hover:shadow-xl transition-shadow duration-200">
+          <i data-feather="shield" class="w-10 h-10 text-blue-600 mb-4"></i>
+          <h3 class="font-semibold mb-2" id="feature2-title">Vie privée</h3>
+          <p class="text-gray-600 text-center" id="feature2-desc">Vos données sont chiffrées et jamais partagées sans votre consentement.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white rounded-xl shadow-md p-6 flex flex-col items-center hover:shadow-xl transition-shadow duration-200">
+          <i data-feather="zap" class="w-10 h-10 text-blue-600 mb-4"></i>
+          <h3 class="font-semibold mb-2" id="feature3-title">Rapidité</h3>
+          <p class="text-gray-600 text-center" id="feature3-desc">Obtenez vos résultats en quelques secondes grâce à notre infrastructure optimisée.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="bg-white rounded-xl shadow-md p-6 flex flex-col items-center hover:shadow-xl transition-shadow duration-200">
+          <i data-feather="cpu" class="w-10 h-10 text-blue-600 mb-4"></i>
+          <h3 class="font-semibold mb-2" id="feature4-title">Technologie IA</h3>
+          <p class="text-gray-600 text-center" id="feature4-desc">Propulsé par les dernières avancées en intelligence artificielle et deep learning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="py-20 bg-white fade-in" id="testimonials">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-indigo-700 mb-10 text-center" id="testimonials-title">Ils ont trouvé leur clone !</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="bg-indigo-50 rounded-xl p-6 shadow flex flex-col items-center">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Témoignage 1" class="w-16 h-16 rounded-full mb-3">
+          <p class="text-gray-700 italic mb-2" id="testimonial1-text">“Incroyable ! J’ai trouvé mon sosie en 2 minutes. L’interface est top et c’est super fun.”</p>
+          <span class="font-semibold text-indigo-700" id="testimonial1-author">Julien, Paris</span>
+        </div>
+        <!-- Testimonial 2 -->
+        <div class="bg-indigo-50 rounded-xl p-6 shadow flex flex-col items-center">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Témoignage 2" class="w-16 h-16 rounded-full mb-3">
+          <p class="text-gray-700 italic mb-2" id="testimonial2-text">“J’avais des doutes sur la sécurité, mais tout est transparent. Je recommande !”</p>
+          <span class="font-semibold text-indigo-700" id="testimonial2-author">Sophie, Lyon</span>
+        </div>
+        <!-- Testimonial 3 -->
+        <div class="bg-indigo-50 rounded-xl p-6 shadow flex flex-col items-center">
+          <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Témoignage 3" class="w-16 h-16 rounded-full mb-3">
+          <p class="text-gray-700 italic mb-2" id="testimonial3-text">“La technologie derrière MyClone est bluffante. J’ai pu discuter avec mon clone !”</p>
+          <span class="font-semibold text-indigo-700" id="testimonial3-author">Lucas, Montréal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 bg-gradient-to-br from-blue-50 to-indigo-100 fade-in" id="faq">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-indigo-700 mb-10 text-center" id="faq-title">F.A.Q.</h2>
+      <div class="space-y-6">
+        <div class="bg-white rounded-lg shadow p-5">
+          <h3 class="font-semibold text-lg mb-2" id="faq1-q">Comment mes données sont-elles protégées ?</h3>
+          <p class="text-gray-600" id="faq1-a">Toutes vos données sont chiffrées et stockées de façon sécurisée. Vous pouvez demander leur suppression à tout moment.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-5">
+          <h3 class="font-semibold text-lg mb-2" id="faq2-q">Dois-je payer pour utiliser MyClone ?</h3>
+          <p class="text-gray-600" id="faq2-a">Non, l’inscription et la recherche de sosies sont gratuites pour tous les utilisateurs.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-5">
+          <h3 class="font-semibold text-lg mb-2" id="faq3-q">Qui peut voir ma photo ?</h3>
+          <p class="text-gray-600" id="faq3-a">Seuls les utilisateurs avec qui vous acceptez d’entrer en contact peuvent voir votre photo de profil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulaire d'inscription -->
+  <section class="py-20 bg-white fade-in" id="signup">
+    <div class="max-w-md mx-auto px-4">
+      <h2 class="text-2xl font-bold text-indigo-700 mb-6 text-center" id="signup-title">Inscrivez-vous gratuitement</h2>
+      <form class="bg-indigo-50 rounded-xl shadow-lg p-8 space-y-6" id="registerForm" novalidate>
+        <div>
+          <label for="email" class="block text-gray-700 font-semibold mb-2" id="signup-email-label">Adresse email</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-400 outline-none transition" placeholder="votre@email.com">
+          <p class="text-red-500 text-sm mt-1 hidden" id="emailError">Veuillez entrer une adresse email valide.</p>
+        </div>
+        <div>
+          <label for="photo" class="block text-gray-700 font-semibold mb-2" id="signup-photo-label">Photo de profil</label>
+          <input type="file" id="photo" name="photo" accept="image/*" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-400 outline-none transition">
+          <p class="text-red-500 text-sm mt-1 hidden" id="photoError">Veuillez sélectionner une photo de profil.</p>
+        </div>
+        <button type="submit" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-semibold rounded-lg shadow-lg hover:scale-105 transition-transform duration-200" id="signup-btn">Créer mon compte</button>
+        <p class="text-green-600 text-center font-semibold mt-2 hidden" id="successMsg">Inscription réussie !</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-indigo-700 to-blue-700 text-white py-8 mt-12">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+      <div class="mb-4 md:mb-0">
+        <span class="font-bold text-xl" id="footer-logo">MyClone</span> <span class="text-indigo-200">© 2024</span>
+      </div>
+      <div class="flex space-x-6 mb-4 md:mb-0">
+        <a href="#" class="hover:underline" id="footer-legal">Mentions légales</a>
+        <a href="#" class="hover:underline" id="footer-cgu">CGU</a>
+        <a href="#" class="hover:underline" id="footer-contact">Contact</a>
+      </div>
+      <div class="flex space-x-4">
+        <a href="#" aria-label="Twitter"><i data-feather="twitter" class="w-6 h-6"></i></a>
+        <a href="#" aria-label="Facebook"><i data-feather="facebook" class="w-6 h-6"></i></a>
+        <a href="#" aria-label="Instagram"><i data-feather="instagram" class="w-6 h-6"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts pour icônes, validation formulaire et traduction -->
+  <script>
+    feather.replace(); // Active les icônes Feather (Lucide/Heroicons like)
+
+    // Traductions FR/EN pour tout le contenu
+    const translations = {
+      fr: {
+        'logo-text': 'MyClone',
+        'nav-home': 'Accueil',
+        'nav-features': 'Fonctionnalités',
+        'nav-about': 'À propos',
+        'nav-testimonials': 'Témoignages',
+        'nav-contact': 'Contact',
+        'nav-cta': 'Commencer',
+        'hero-title': 'Trouvez votre sosie avec <span class="text-blue-600">MyClone</span>',
+        'hero-desc': 'La plateforme qui utilise l’IA pour retrouver les personnes qui vous ressemblent dans le monde entier. Sécurisé, rapide, fun.',
+        'hero-cta': 'Commencer maintenant',
+        'about-title': 'Comment ça marche ?',
+        'about-step1-title': '1. Inscrivez-vous',
+        'about-step1-desc': 'Créez un compte en quelques secondes et téléchargez votre photo de profil.',
+        'about-step2-title': '2. Matching intelligent',
+        'about-step2-desc': 'Notre IA compare votre visage à des milliers de profils pour trouver vos sosies.',
+        'about-step3-title': '3. Découvrez vos clones',
+        'about-step3-desc': 'Recevez vos résultats instantanément et connectez-vous avec vos "clones" !',
+        'features-title': 'Fonctionnalités clés',
+        'feature1-title': 'Matching facial',
+        'feature1-desc': 'Trouvez des personnes qui vous ressemblent grâce à la reconnaissance faciale avancée.',
+        'feature2-title': 'Vie privée',
+        'feature2-desc': 'Vos données sont chiffrées et jamais partagées sans votre consentement.',
+        'feature3-title': 'Rapidité',
+        'feature3-desc': 'Obtenez vos résultats en quelques secondes grâce à notre infrastructure optimisée.',
+        'feature4-title': 'Technologie IA',
+        'feature4-desc': 'Propulsé par les dernières avancées en intelligence artificielle et deep learning.',
+        'testimonials-title': 'Ils ont trouvé leur clone !',
+        'testimonial1-text': '“Incroyable ! J’ai trouvé mon sosie en 2 minutes. L’interface est top et c’est super fun.”',
+        'testimonial1-author': 'Julien, Paris',
+        'testimonial2-text': '“J’avais des doutes sur la sécurité, mais tout est transparent. Je recommande !”',
+        'testimonial2-author': 'Sophie, Lyon',
+        'testimonial3-text': '“La technologie derrière MyClone est bluffante. J’ai pu discuter avec mon clone !”',
+        'testimonial3-author': 'Lucas, Montréal',
+        'faq-title': 'F.A.Q.',
+        'faq1-q': 'Comment mes données sont-elles protégées ?',
+        'faq1-a': 'Toutes vos données sont chiffrées et stockées de façon sécurisée. Vous pouvez demander leur suppression à tout moment.',
+        'faq2-q': 'Dois-je payer pour utiliser MyClone ?',
+        'faq2-a': 'Non, l’inscription et la recherche de sosies sont gratuites pour tous les utilisateurs.',
+        'faq3-q': 'Qui peut voir ma photo ?',
+        'faq3-a': 'Seuls les utilisateurs avec qui vous acceptez d’entrer en contact peuvent voir votre photo de profil.',
+        'signup-title': 'Inscrivez-vous gratuitement',
+        'signup-email-label': 'Adresse email',
+        'signup-photo-label': 'Photo de profil',
+        'signup-btn': 'Créer mon compte',
+        'successMsg': 'Inscription réussie !',
+        'footer-logo': 'MyClone',
+        'footer-legal': 'Mentions légales',
+        'footer-cgu': 'CGU',
+        'footer-contact': 'Contact',
+      },
+      en: {
+        'logo-text': 'MyClone',
+        'nav-home': 'Home',
+        'nav-features': 'Features',
+        'nav-about': 'About',
+        'nav-testimonials': 'Testimonials',
+        'nav-contact': 'Contact',
+        'nav-cta': 'Get Started',
+        'hero-title': 'Find your lookalike with <span class="text-blue-600">MyClone</span>',
+        'hero-desc': 'The platform that uses AI to find people who look like you around the world. Secure, fast, fun.',
+        'hero-cta': 'Get started now',
+        'about-title': 'How does it work?',
+        'about-step1-title': '1. Sign up',
+        'about-step1-desc': 'Create an account in seconds and upload your profile photo.',
+        'about-step2-title': '2. Smart matching',
+        'about-step2-desc': 'Our AI compares your face to thousands of profiles to find your lookalikes.',
+        'about-step3-title': '3. Discover your clones',
+        'about-step3-desc': 'Get your results instantly and connect with your "clones"!',
+        'features-title': 'Key Features',
+        'feature1-title': 'Facial matching',
+        'feature1-desc': 'Find people who look like you thanks to advanced facial recognition.',
+        'feature2-title': 'Privacy',
+        'feature2-desc': 'Your data is encrypted and never shared without your consent.',
+        'feature3-title': 'Speed',
+        'feature3-desc': 'Get your results in seconds thanks to our optimized infrastructure.',
+        'feature4-title': 'AI Technology',
+        'feature4-desc': 'Powered by the latest advances in artificial intelligence and deep learning.',
+        'testimonials-title': 'They found their clone!',
+        'testimonial1-text': '“Incredible! I found my lookalike in 2 minutes. The interface is great and it’s super fun.”',
+        'testimonial1-author': 'Julian, London',
+        'testimonial2-text': '“I was worried about security, but everything is transparent. I recommend it!”',
+        'testimonial2-author': 'Sophie, New York',
+        'testimonial3-text': '“The technology behind MyClone is amazing. I was able to chat with my clone!”',
+        'testimonial3-author': 'Lucas, Montreal',
+        'faq-title': 'F.A.Q.',
+        'faq1-q': 'How is my data protected?',
+        'faq1-a': 'All your data is encrypted and stored securely. You can request its deletion at any time.',
+        'faq2-q': 'Do I have to pay to use MyClone?',
+        'faq2-a': 'No, registration and lookalike search are free for all users.',
+        'faq3-q': 'Who can see my photo?',
+        'faq3-a': 'Only users you agree to connect with can see your profile photo.',
+        'signup-title': 'Sign up for free',
+        'signup-email-label': 'Email address',
+        'signup-photo-label': 'Profile photo',
+        'signup-btn': 'Create my account',
+        'successMsg': 'Registration successful!',
+        'footer-logo': 'MyClone',
+        'footer-legal': 'Legal notice',
+        'footer-cgu': 'Terms',
+        'footer-contact': 'Contact',
+      }
+    };
+
+    // Fonction pour appliquer la langue
+    function setLang(lang) {
+      const dict = translations[lang] || translations['fr'];
+      for (const key in dict) {
+        const el = document.getElementById(key);
+        if (el) {
+          if (key === 'hero-title') {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      }
+      // Sélecteur visuel
+      document.getElementById('lang-fr').classList.toggle('bg-indigo-600', lang === 'fr');
+      document.getElementById('lang-fr').classList.toggle('text-white', lang === 'fr');
+      document.getElementById('lang-en').classList.toggle('bg-indigo-600', lang === 'en');
+      document.getElementById('lang-en').classList.toggle('text-white', lang === 'en');
+    }
+
+    // Détection automatique à l'ouverture
+    let userLang = (navigator.language || navigator.userLanguage || 'fr').toLowerCase();
+    userLang = userLang.startsWith('en') ? 'en' : 'fr';
+    setLang(userLang);
+
+    // Sélecteur manuel
+    document.getElementById('lang-fr').onclick = () => setLang('fr');
+    document.getElementById('lang-en').onclick = () => setLang('en');
+
+    // Validation simple du formulaire d'inscription
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+      const email = document.getElementById('email');
+      const photo = document.getElementById('photo');
+      const emailError = document.getElementById('emailError');
+      const photoError = document.getElementById('photoError');
+      const successMsg = document.getElementById('successMsg');
+      // Reset
+      emailError.classList.add('hidden');
+      photoError.classList.add('hidden');
+      successMsg.classList.add('hidden');
+      // Email validation
+      if (!email.value || !/^\S+@\S+\.\S+$/.test(email.value)) {
+        emailError.classList.remove('hidden');
+        valid = false;
+      }
+      // Photo validation
+      if (!photo.files || photo.files.length === 0) {
+        photoError.classList.remove('hidden');
+        valid = false;
+      }
+      if (valid) {
+        successMsg.classList.remove('hidden');
+        // Ici, on pourrait envoyer les données au backend via AJAX
+        // e.g. fetch('/api/register', ...)
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html> 
