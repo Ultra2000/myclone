@@ -36,7 +36,7 @@ Aucune installation requise !
 Aucune donnée n’est envoyée à un serveur par défaut. Le formulaire d’inscription est purement visuel (démo). Pour une version connectée, ajoutez un backend sécurisé.
 
 ## Auteur
-- [Votre nom ou pseudo]
+- BOURAIMA Fréjus 
 
 ## Licence
 Ce projet est open-source, libre de réutilisation et de modification. 
